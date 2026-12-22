@@ -1,0 +1,5 @@
+svg_icons:
+  type: list
+  list_type: icon
+  default: "circle-info|graduation-cap|scale-balanced|comments|life-ring|book-open|map|palette|hand-holding-heart|mug-hot|user-plus|bell|podcast|envelope|arrow-right|play|globe|flag"
+  description: "Icons that the Start here blocks can use. Add an icon here before you use its name in a block, for example icon=star."

@@ -1,0 +1,447 @@
+// Eurth Start Here Blocks
+// Styles [wrap=...] blocks in posts, in the Eurth style.
+//
+// Every value below is a token from github.com/eurth-org/eurth-style (tokens.json, v1.18.0),
+// with the class it copies (eu-btn, eu-card, eu-tile, eu-note, eu-kicker) named beside it.
+// The forum does not load eurth.css, so the tokens are copied here as --sh-* properties.
+// dark-light-choose() picks the light value or the Night value from the forum's colour scheme.
+// Change a token in eurth-style? Change it here too.
+
+:root {
+  // Colour
+  --sh-accent-fill: #2698d4; // eurth-blue: never changes
+  --sh-on-accent: #ffffff; // labels on eurth-blue, 19px bold only
+  --sh-ink: #{dark-light-choose(#222222, #fcf6e1)};
+  --sh-ink-muted: #{dark-light-choose(#545454, #bac1b5)};
+  --sh-accent-text: #{dark-light-choose(#12577b, #80c8e5)};
+  --sh-surface-raised: #{dark-light-choose(#f8f8f8, #0d353f)};
+  --sh-hover: #{dark-light-choose(#e6f1f8, #164a57)};
+  --sh-line: #{dark-light-choose(#e9e9e9, #193f47)};
+  --sh-line-strong: #{dark-light-choose(#646464, #798c88)};
+  --sh-focus-ring: var(--sh-accent-text);
+
+  // Night, for dark panels in both themes
+  --sh-night: #{dark-light-choose(#002b36, #0d353f)}; // night, or night-raised on a night page
+  --sh-night-ink: #fcf6e1; // parchment
+  --sh-night-muted: #bac1b5;
+  --sh-night-link: #80c8e5;
+  --sh-night-line: #798c88;
+  --sh-night-hover: #164a57;
+
+  // Type: the device's own fonts
+  --sh-font: system-ui, Arial, sans-serif;
+  --sh-type-subtitle: 700 22px/28px var(--sh-font);
+  --sh-type-heading: 700 18px/24px var(--sh-font);
+  --sh-type-kicker: 700 14px/20px var(--sh-font);
+  --sh-type-label: 700 15px/20px var(--sh-font);
+  --sh-type-pill: 700 19px/24px var(--sh-font);
+  --sh-type-body: 400 16px/24px var(--sh-font);
+  --sh-type-body-sm: 400 14px/20px var(--sh-font);
+
+  // Space and shape
+  --sh-space-1: 4px;
+  --sh-space-2: 8px;
+  --sh-space-3: 12px;
+  --sh-space-4: 16px;
+  --sh-space-6: 24px;
+  --sh-radius-md: 12px;
+  --sh-size-target: 44px;
+}
+
+.cooked,
+.d-editor-preview {
+  // ---------- Spacing shared by every block ----------
+  div.d-wrap[data-wrap="panel"],
+  div.d-wrap[data-wrap="tiles"],
+  div.d-wrap[data-wrap="quotes"],
+  div.d-wrap[data-wrap="stories"],
+  div.d-wrap[data-wrap="card"] {
+    margin: var(--sh-space-6) 0;
+    > :first-child {
+      margin-top: 0;
+    }
+    > :last-child {
+      margin-bottom: 0;
+    }
+  }
+
+  .d-wrap .sh-icon {
+    flex: none;
+    width: 1em;
+    height: 1em;
+  }
+
+  .d-wrap a:focus-visible {
+    outline: 2px solid var(--sh-focus-ring);
+    outline-offset: 2px;
+  }
+
+  // ---------- Kicker (eu-kicker) ----------
+  div.d-wrap[data-wrap="kicker"] {
+    margin: var(--sh-space-6) 0 var(--sh-space-1);
+    color: var(--sh-ink-muted);
+    font: var(--sh-type-kicker);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    p {
+      margin: 0;
+    }
+    + h1,
+    + h2,
+    + h3 {
+      margin-top: 0;
+    }
+  }
+
+  // ---------- Panel: a card (eu-card), outlined, or a Night island ----------
+  div.d-wrap[data-wrap="panel"] {
+    display: flex;
+    flex-direction: column;
+    gap: var(--sh-space-3);
+    padding: var(--sh-space-6);
+    border-radius: var(--sh-radius-md);
+    background: var(--sh-surface-raised);
+    color: var(--sh-ink);
+
+    > * {
+      margin: 0;
+    }
+    h1,
+    h2,
+    h3 {
+      color: inherit;
+    }
+    img,
+    .lazy-video-container,
+    .video-placeholder-container,
+    iframe {
+      max-width: 100%;
+      border-radius: var(--sh-radius-md);
+    }
+    div.d-wrap[data-wrap="kicker"] {
+      margin: var(--sh-space-2) 0 0;
+    }
+  }
+
+  div.d-wrap[data-wrap="panel"][data-style="outline"] {
+    border: 1px solid var(--sh-line-strong);
+    background: transparent;
+  }
+
+  // A dark panel is Night in both themes: it uses the Night values of the tokens.
+  div.d-wrap[data-wrap="panel"][data-style="dark"],
+  div.d-wrap[data-wrap="card"][data-style="dark"] {
+    --sh-ink: var(--sh-night-ink);
+    --sh-ink-muted: var(--sh-night-muted);
+    --sh-accent-text: var(--sh-night-link);
+    --sh-line-strong: var(--sh-night-line);
+    --sh-hover: var(--sh-night-hover);
+    --sh-focus-ring: var(--sh-night-link);
+    background: var(--sh-night);
+    color: var(--sh-ink);
+
+    // Plain links only: a button keeps its own label colour.
+    a:not(span.d-wrap[data-wrap="button"] a) {
+      color: var(--sh-accent-text);
+    }
+    strong {
+      color: var(--sh-ink);
+    }
+  }
+
+  // ---------- Buttons (eu-btn and eu-btn--primary) ----------
+  p:has(> span.d-wrap[data-wrap="button"]) {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--sh-space-3);
+  }
+
+  span.d-wrap[data-wrap="button"] {
+    display: inline-flex;
+
+    a {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--sh-space-2);
+      min-width: var(--sh-size-target);
+      min-height: var(--sh-size-target);
+      box-sizing: border-box;
+      padding: 0 var(--sh-space-4);
+      border: 1px solid var(--sh-line-strong);
+      border-radius: var(--sh-radius-md);
+      background: transparent;
+      color: var(--sh-ink);
+      font: var(--sh-type-label);
+      text-decoration: none;
+      transition:
+        background-color 0.15s,
+        border-color 0.15s,
+        transform 0.15s;
+
+      &:hover {
+        border-color: var(--sh-ink);
+        background: var(--sh-hover);
+        color: var(--sh-ink);
+        transform: translateY(-1px);
+      }
+      &:active {
+        transform: scale(0.96);
+      }
+    }
+  }
+
+  // The main action: eurth-blue with a white label, 19px bold (large text).
+  span.d-wrap[data-wrap="button"]:not([data-style="secondary"]) a {
+    border-color: var(--sh-accent-fill);
+    background: var(--sh-accent-fill);
+    color: var(--sh-on-accent);
+    font: var(--sh-type-pill);
+
+    &:hover {
+      border-color: var(--sh-ink);
+      background: var(--sh-accent-fill);
+      color: var(--sh-on-accent);
+    }
+  }
+
+  // ---------- Tiles: 2 major tiles, then 3 minor tiles (eu-tile) ----------
+  div.d-wrap[data-wrap="tiles"] {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--sh-space-3);
+
+    > p:empty,
+    > br {
+      display: none;
+    }
+  }
+
+  div.d-wrap[data-wrap="tile"] {
+    position: relative;
+    box-sizing: border-box;
+    flex: 1 1 calc(33.333% - var(--sh-space-3));
+    min-width: 180px;
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    column-gap: var(--sh-space-3);
+    row-gap: var(--sh-space-1);
+    align-content: start;
+    padding: var(--sh-space-4);
+    border: 1px solid var(--sh-line-strong);
+    border-radius: var(--sh-radius-md);
+    background: var(--sh-surface-raised);
+    color: var(--sh-ink);
+    font: var(--sh-type-body-sm);
+    transition:
+      border-color 0.15s,
+      transform 0.15s;
+
+    > * {
+      grid-column: 2;
+      margin: 0;
+    }
+
+    .sh-icon {
+      grid-column: 1;
+      grid-row: 1;
+      align-self: center;
+      width: 24px;
+      height: 24px;
+      color: var(--sh-accent-text);
+    }
+
+    // First line: the title. Its link covers the whole tile.
+    > p:first-of-type {
+      grid-row: 1;
+      font: var(--sh-type-heading);
+    }
+    > p:not(:first-of-type) {
+      color: var(--sh-ink-muted);
+    }
+    a {
+      color: var(--sh-ink);
+      text-decoration: none;
+      &::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        border-radius: var(--sh-radius-md);
+      }
+      &:focus-visible {
+        outline: none;
+        &::after {
+          outline: 2px solid var(--sh-focus-ring);
+          outline-offset: 2px;
+        }
+      }
+    }
+
+    &:hover {
+      border-color: var(--sh-ink);
+      transform: translateY(-2px);
+    }
+  }
+
+  div.d-wrap[data-wrap="tile"][data-size="major"] {
+    flex-basis: calc(50% - var(--sh-space-3));
+    min-width: 240px;
+    padding: var(--sh-space-6);
+    border: 2px solid var(--sh-accent-fill);
+    font: var(--sh-type-body);
+
+    .sh-icon {
+      width: 28px;
+      height: 28px;
+    }
+    > p:first-of-type {
+      font: var(--sh-type-subtitle);
+    }
+    &:hover {
+      border-color: var(--sh-ink);
+    }
+  }
+
+  // ---------- Quotes: side by side, as eu-prose quotes ----------
+  div.d-wrap[data-wrap="quotes"] {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--sh-space-6);
+
+    blockquote {
+      box-sizing: border-box;
+      flex: 1 1 180px;
+      margin: 0;
+      padding: 0 0 0 var(--sh-space-4);
+      border: 0;
+      border-left: 2px solid var(--sh-accent-fill);
+      background: none;
+      color: var(--sh-ink);
+      font: var(--sh-type-body);
+
+      p {
+        margin: 0 0 var(--sh-space-2);
+      }
+      p:last-child:not(:first-child) {
+        margin: 0;
+        color: var(--sh-ink-muted);
+        font: var(--sh-type-body-sm);
+      }
+    }
+  }
+
+  // ---------- Stories: picture, title link, *label* ----------
+  div.d-wrap[data-wrap="stories"] {
+    ul {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+    li {
+      position: relative;
+      display: grid;
+      grid-template-columns: 150px minmax(0, 1fr);
+      column-gap: var(--sh-space-4);
+      align-items: center;
+      margin: 0;
+      padding: var(--sh-space-3) 0;
+      border-bottom: 1px solid var(--sh-line);
+
+      > p {
+        display: contents;
+      }
+      br {
+        display: none;
+      }
+      > img,
+      > p > img,
+      .lightbox-wrapper,
+      .image-wrapper {
+        grid-column: 1;
+        grid-row: 1 / span 2;
+        width: 150px;
+        .meta {
+          display: none;
+        }
+      }
+      img {
+        display: block;
+        width: 150px !important;
+        height: 50px !important;
+        object-fit: cover;
+      }
+      strong,
+      a:not(.lightbox) {
+        grid-column: 2;
+        grid-row: 1;
+      }
+      a:not(.lightbox) {
+        color: var(--sh-ink);
+        font: var(--sh-type-heading);
+        text-decoration: none;
+        &::after {
+          content: "";
+          position: absolute;
+          inset: 0;
+        }
+        &:hover {
+          color: var(--sh-accent-text);
+          text-decoration: underline;
+        }
+      }
+      em {
+        grid-column: 2;
+        grid-row: 2;
+        font-style: normal;
+        color: var(--sh-ink-muted);
+        font: var(--sh-type-body-sm);
+      }
+    }
+  }
+
+  // ---------- Card: one item with an icon (eu-note) ----------
+  div.d-wrap[data-wrap="card"] {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    column-gap: var(--sh-space-3);
+    padding: var(--sh-space-4);
+    border: 1px solid var(--sh-line-strong);
+    border-radius: var(--sh-radius-md);
+    background: var(--sh-surface-raised);
+    color: var(--sh-ink);
+
+    > * {
+      grid-column: 2;
+      margin: 0 0 var(--sh-space-1);
+    }
+    > :last-child {
+      margin-bottom: 0;
+    }
+    .sh-icon {
+      grid-column: 1;
+      grid-row: 1 / span 3;
+      width: 24px;
+      height: 24px;
+      margin-top: var(--sh-space-1);
+      color: var(--sh-accent-text);
+    }
+    strong:first-child {
+      font: var(--sh-type-heading);
+    }
+    a {
+      color: var(--sh-accent-text);
+      font-weight: 700;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cooked .d-wrap,
+  .cooked .d-wrap a,
+  .d-editor-preview .d-wrap,
+  .d-editor-preview .d-wrap a {
+    transition: none !important;
+    transform: none !important;
+  }
+}

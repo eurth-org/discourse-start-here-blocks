@@ -2,7 +2,7 @@
 
 A Discourse theme component for eurth.org. It turns `[wrap]` blocks in a post into tiles, buttons, panels and cards in the Eurth style. The text stays in the post, so any staff member can edit it.
 
-The file `examples/start-here-post.md` holds the full Start here page. Paste it into a new wiki post to start.
+The file `examples/start-here-post.md` holds the full Start here page. Paste it into a new wiki post to start. Before you save it, replace `PAGE-1-URL` to `PAGE-10-URL` with the links of the ten pages. Fill or remove each block that holds a `TODO` or a text in square brackets.
 
 ## Install
 

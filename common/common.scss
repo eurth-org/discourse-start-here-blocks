@@ -4,24 +4,25 @@
 // Every value below is a token from github.com/eurth-org/eurth-style (tokens.json, v1.18.0),
 // with the class it copies (eu-btn, eu-card, eu-tile, eu-note, eu-kicker) named beside it.
 // The forum does not load eurth.css, so the tokens are copied here as --sh-* properties.
-// dark-light-choose() picks the light value or the Night value from the forum's colour scheme.
+// light-dark() picks the light value or the Night value. It follows the colour scheme that is active
+// on the page. (dark-light-choose() is fixed when the theme compiles, so it kept the light values at night.)
 // Change a token in eurth-style? Change it here too.
 
 :root {
   // Colour
   --sh-accent-fill: #2698d4; // eurth-blue: never changes
   --sh-on-accent: #ffffff; // labels on eurth-blue, 19px bold only
-  --sh-ink: #{dark-light-choose(#222222, #fcf6e1)};
-  --sh-ink-muted: #{dark-light-choose(#545454, #bac1b5)};
-  --sh-accent-text: #{dark-light-choose(#12577b, #80c8e5)};
-  --sh-surface-raised: #{dark-light-choose(#f8f8f8, #0d353f)};
-  --sh-hover: #{dark-light-choose(#e6f1f8, #164a57)};
-  --sh-line: #{dark-light-choose(#e9e9e9, #193f47)};
-  --sh-line-strong: #{dark-light-choose(#646464, #798c88)};
+  --sh-ink: light-dark(#222222, #fcf6e1);
+  --sh-ink-muted: light-dark(#545454, #bac1b5);
+  --sh-accent-text: light-dark(#12577b, #80c8e5);
+  --sh-surface-raised: light-dark(#f8f8f8, #0d353f);
+  --sh-hover: light-dark(#e6f1f8, #164a57);
+  --sh-line: light-dark(#e9e9e9, #193f47);
+  --sh-line-strong: light-dark(#646464, #798c88);
   --sh-focus-ring: var(--sh-accent-text);
 
   // Night, for dark panels in both themes
-  --sh-night: #{dark-light-choose(#002b36, #0d353f)}; // night, or night-raised on a night page
+  --sh-night: light-dark(#002b36, #0d353f); // night, or night-raised on a night page
   --sh-night-ink: #fcf6e1; // parchment
   --sh-night-muted: #bac1b5;
   --sh-night-link: #80c8e5;

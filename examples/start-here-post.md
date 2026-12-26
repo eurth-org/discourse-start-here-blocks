@@ -1,6 +1,6 @@
-[wrap=panel style=dark]
-[VIDEO: paste the YouTube link of the intro trailer on its own line, or upload the video file here]
+[VIDEO: paste the YouTube link of the intro trailer here, on its own line and outside the blocks]
 
+[wrap=panel style=dark]
 [wrap=kicker]Welcome to Eurth[/wrap]
 
 ## Build a nation. Write its story.

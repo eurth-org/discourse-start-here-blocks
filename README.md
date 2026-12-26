@@ -47,7 +47,7 @@ One or two lines of text.
 [/wrap]
 ```
 
-To show a video, paste a YouTube link on its own line inside the panel, or upload the video file.
+To show a video, paste a YouTube link on its own line, above or below the panel. Discourse makes a video preview only from a link that is outside all blocks.
 
 ### Buttons
 

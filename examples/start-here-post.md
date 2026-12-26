@@ -7,7 +7,8 @@
 
 Eurth is a worldbuilding and roleplay writing community. We write realistic geofiction and political simulation on one shared world. Do you want to [build a nation](PAGE-2-URL), [write stories with other writers](/t/types-of-rp-on-eurth/18098), [put your country on the map](PAGE-7-URL) or just [read what we made](/featured)? This page shows you where to go.
 
-[wrap=button style=primary icon=user-plus][Join Eurth](/signup)[/wrap] [wrap=button style=secondary icon=bell][Follow along](#TODO-newsletter-signup-url)[/wrap]
+[wrap=button style=primary icon=user-plus][Join Eurth](/signup)[/wrap]
+[wrap=button style=secondary icon=bell][Follow along](#TODO-newsletter-signup-url)[/wrap]
 [/wrap]
 
 [wrap=kicker]Your first week[/wrap]
@@ -34,7 +35,7 @@ The forum, Discord, the staff, and where to ask for help.
 [/wrap]
 
 [wrap=tile icon=scale-balanced]
-[Rules](PAGE-4-URL)
+[Rules](https://eurth.org/rules)
 
 Community, roleplay and map rules. Short version first.
 [/wrap]
@@ -133,5 +134,7 @@ Get one email a month with the best stories from [magazine name]. No account nee
 
 Sign up, post at the Front Desk, and the staff will help you from there.
 
-[wrap=button style=primary icon=user-plus][Join Eurth](/signup)[/wrap] [Ask a question on Discord](https://discord.gg/brhxSws)
+[wrap=button style=primary icon=user-plus][Join Eurth](/signup)[/wrap]
+
+[Ask a question on Discord](https://discord.gg/brhxSws)
 [/wrap]

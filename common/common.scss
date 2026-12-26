@@ -94,9 +94,10 @@
   }
 
   // ---------- Panel: a card (eu-card), outlined, or a Night island ----------
+  // The rows wrap, so buttons under each other in the text stand side by side.
   div.d-wrap[data-wrap="panel"] {
     display: flex;
-    flex-direction: column;
+    flex-wrap: wrap;
     gap: var(--sh-space-3);
     padding: var(--sh-space-6);
     border-radius: var(--sh-radius-md);
@@ -104,6 +105,13 @@
     color: var(--sh-ink);
 
     > * {
+      flex: 0 0 100%;
+      min-width: 0;
+      box-sizing: border-box;
+      margin: 0;
+    }
+    > div.d-wrap[data-wrap="button"] {
+      flex: none;
       margin: 0;
     }
     h1,
@@ -141,7 +149,7 @@
     color: var(--sh-ink);
 
     // Plain links only: a button keeps its own label colour.
-    a:not(span.d-wrap[data-wrap="button"] a) {
+    a:not(.d-wrap[data-wrap="button"] a) {
       color: var(--sh-accent-text);
     }
     strong {
@@ -157,7 +165,17 @@
     gap: var(--sh-space-3);
   }
 
-  span.d-wrap[data-wrap="button"] {
+  // Discourse makes a div from a button that has its own line. A link in an inline
+  // [wrap] stays plain text, so each button must have its own line.
+  div.d-wrap[data-wrap="button"] {
+    margin: 0 var(--sh-space-3) var(--sh-space-3) 0;
+    vertical-align: middle;
+    > p {
+      margin: 0;
+    }
+  }
+
+  .d-wrap[data-wrap="button"] {
     display: inline-flex;
 
     a {
@@ -193,7 +211,7 @@
   }
 
   // The main action: eurth-blue with a white label, 19px bold (large text).
-  span.d-wrap[data-wrap="button"]:not([data-style="secondary"]) a {
+  .d-wrap[data-wrap="button"]:not([data-style="secondary"]) a {
     border-color: var(--sh-accent-fill);
     background: var(--sh-accent-fill);
     color: var(--sh-on-accent);

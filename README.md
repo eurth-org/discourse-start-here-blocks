@@ -26,7 +26,7 @@ The full look (colours, tiles, icons) shows in the post after you save. It also 
 | --- | --- | --- |
 | `panel` | A box around other blocks. Use it for the top of the page and for a call to action. | `style=dark` or `style=outline` |
 | `kicker` | A small label in capitals above a heading. | none |
-| `button` | A link that looks like a button. Put it on one line with other buttons. | `style=primary` or `style=secondary`, `icon=` |
+| `button` | A link that looks like a button. Give each button its own line. | `style=primary` or `style=secondary`, `icon=` |
 | `tiles` | A group of tiles. Put 2 big tiles first, then 3 small tiles. | none |
 | `tile` | One tile with an icon, a title link and one line of text. The whole tile is clickable. | `size=major` for a big tile, `icon=` |
 | `quotes` | Member quotes side by side. Put normal quotes (`>`) inside. | none |
@@ -52,11 +52,12 @@ To show a video, paste a YouTube link on its own line inside the panel, or uploa
 ### Buttons
 
 ```
-[wrap=button style=primary icon=user-plus][Join Eurth](/signup)[/wrap] [wrap=button style=secondary icon=bell][Follow along](https://example.com)[/wrap]
+[wrap=button style=primary icon=user-plus][Join Eurth](/signup)[/wrap]
+[wrap=button style=secondary icon=bell][Follow along](https://example.com)[/wrap]
 ```
 
 - Use one `primary` button for the main action.
-- Put buttons on the same line. They then stand side by side.
+- Give each button its own line. Buttons on lines that follow each other stand side by side.
 
 ### Tiles
 

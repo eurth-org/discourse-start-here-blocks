@@ -24,14 +24,41 @@ The full look (colours, tiles, icons) shows in the post after you save. It also 
 
 | Block | What it makes | Settings |
 | --- | --- | --- |
+| `lead` | An open heading with a sentence or two, in the middle of the page. No box. | `size=major` for the top of the page |
+| `row` | A picture beside a heading, a short text and one link. | `side=right` puts the picture on the right |
+| `quote` | One member quote in large text, as a pause between two parts. | none |
 | `panel` | A box around other blocks. Use it for the top of the page and for a call to action. | `style=dark` or `style=outline` |
 | `kicker` | A small label in capitals above a heading. | none |
 | `button` | A link that looks like a button. Give each button its own line. | `style=primary` or `style=secondary`, `icon=` |
-| `tiles` | A group of tiles. Put 2 big tiles first, then 3 small tiles. | none |
+| `tiles` | A group of tiles. Put 2 big tiles first, then 3 small tiles. | `style=plain` for tiles without boxes |
 | `tile` | One tile with an icon, a title link and one line of text. The whole tile is clickable. | `size=major` for a big tile, `icon=` |
 | `quotes` | Member quotes side by side. Put normal quotes (`>`) inside. | none |
-| `stories` | A list of stories with a small picture. | none |
+| `stories` | A list of stories with a small picture. | `style=plain` for a list without lines |
 | `card` | One item with a big icon, for example the podcast. | `style=dark`, `icon=` |
+
+### Keep the page calm
+
+- The component puts space between the parts of the page. You do not need a line (`---`).
+- Show one idea at a time. Use `lead` and `row` for the main path, and one `panel` at the end.
+- Change the side of the picture in each next `row`.
+- Put a `quote` between two parts. It gives the reader a pause.
+
+### Row
+
+```
+[wrap=row side=right]
+![What the picture shows|690x495](upload://your-picture.jpeg)
+
+### Then build your nation
+
+One or two sentences.
+
+[The Academy](/t/topic/123)
+[/wrap]
+```
+
+- Put the picture first, then the heading, one paragraph, and the link last.
+- The picture is cut to 4:3.
 
 ### Panel
 

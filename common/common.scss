@@ -31,6 +31,9 @@
 
   // Type: the device's own fonts
   --sh-font: system-ui, Arial, sans-serif;
+  --sh-type-display: 700 40px/48px var(--sh-font);
+  --sh-type-title: 700 32px/40px var(--sh-font);
+  --sh-type-lead: 400 19px/30px var(--sh-font);
   --sh-type-subtitle: 700 22px/28px var(--sh-font);
   --sh-type-heading: 700 18px/24px var(--sh-font);
   --sh-type-kicker: 700 14px/20px var(--sh-font);
@@ -45,6 +48,8 @@
   --sh-space-3: 12px;
   --sh-space-4: 16px;
   --sh-space-6: 24px;
+  --sh-space-10: 40px;
+  --sh-space-section: 72px; // the pause between two parts of the page
   --sh-radius-md: 12px;
   --sh-size-target: 44px;
 }
@@ -419,6 +424,28 @@
     }
   }
 
+  // ---------- Space between the parts of a page that uses these blocks ----------
+  // A part starts with a centred text, a kicker, a heading or a later panel. The space does not
+  // need a line (---). With a line, the space is the same above and below it.
+  &:has(> .d-wrap:is([data-wrap="panel"], [data-wrap="tiles"], [data-wrap="lead"])) {
+    > * + div[style*="text-align:center"],
+    > * + div.d-wrap[data-wrap="kicker"],
+    > * + h2,
+    > .d-wrap ~ div.d-wrap[data-wrap="panel"] {
+      margin-top: var(--sh-space-section);
+    }
+    > hr {
+      margin: var(--sh-space-section) 0;
+    }
+    > hr + div[style*="text-align:center"],
+    > hr + h2,
+    > .d-wrap ~ hr + div.d-wrap[data-wrap="panel"],
+    > hr + div.d-wrap[data-wrap="kicker"],
+    > div.d-wrap[data-wrap="kicker"] + h2 {
+      margin-top: 0;
+    }
+  }
+
   // ---------- Card: one item with an icon (eu-note) ----------
   div.d-wrap[data-wrap="card"] {
     display: grid;
@@ -453,6 +480,164 @@
       font-weight: 700;
     }
   }
+
+  // ---------- Lead: an open heading with a sentence or two, no box ----------
+  div.d-wrap[data-wrap="lead"] {
+    margin: var(--sh-space-section) auto var(--sh-space-10);
+    max-width: 560px;
+    text-align: center;
+
+    h2 {
+      margin: 0 0 var(--sh-space-4);
+      font: var(--sh-type-title);
+      text-wrap: balance;
+    }
+    > p {
+      margin: 0 0 var(--sh-space-6);
+      color: var(--sh-ink-muted);
+      font: var(--sh-type-lead);
+      text-wrap: pretty;
+    }
+    > :last-child {
+      margin-bottom: 0;
+    }
+    div.d-wrap[data-wrap="kicker"] {
+      margin: 0 0 var(--sh-space-2);
+    }
+    div.d-wrap[data-wrap="button"] {
+      margin: 0 var(--sh-space-1) var(--sh-space-2);
+    }
+  }
+
+  div.d-wrap[data-wrap="lead"][data-size="major"] {
+    margin-top: 56px;
+    h2 {
+      font: var(--sh-type-display);
+    }
+  }
+
+  // ---------- Row: a picture beside a heading, a text and one link ----------
+  div.d-wrap[data-wrap="row"] {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    // The first and the last row take the free height, so the text sits in the middle.
+    grid-template-rows: 1fr auto auto auto 1fr;
+    column-gap: var(--sh-space-10);
+    margin: var(--sh-space-section) 0;
+
+    > * {
+      grid-column: 2;
+      margin: 0;
+    }
+    // Discourse puts a large picture in a lightbox wrapper and leaves empty paragraphs around it.
+    > p:empty {
+      display: none;
+    }
+    > p:has(img),
+    > .lightbox-wrapper {
+      grid-column: 1;
+      grid-row: 1 / -1;
+    }
+    > h3 {
+      grid-row: 2;
+      margin: 0 0 var(--sh-space-3);
+      font: var(--sh-type-subtitle);
+      text-wrap: balance;
+    }
+    > p:not(:has(img)) {
+      grid-row: 3;
+      color: var(--sh-ink-muted);
+      font: var(--sh-type-body);
+    }
+    > p:last-child:not(:has(img)) {
+      grid-row: 4;
+      margin-top: var(--sh-space-4);
+    }
+    > p:last-child a {
+      color: var(--sh-accent-text);
+      font: var(--sh-type-label);
+      font-size: 16px;
+      &::after {
+        content: " \2192";
+      }
+    }
+    .lightbox-wrapper,
+    .lightbox,
+    .image-wrapper {
+      display: block;
+      .meta {
+        display: none;
+      }
+    }
+    img {
+      display: block;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+      border-radius: var(--sh-radius-md);
+    }
+  }
+
+  div.d-wrap[data-wrap="row"][data-side="right"] {
+    > * {
+      grid-column: 1;
+    }
+    > p:has(img),
+    > .lightbox-wrapper {
+      grid-column: 2;
+    }
+  }
+
+  // ---------- Quote: one member, as a pause between two parts ----------
+  div.d-wrap[data-wrap="quote"] {
+    margin: var(--sh-space-section) auto;
+    max-width: 560px;
+
+    blockquote {
+      margin: 0;
+      padding: 0;
+      border: 0;
+      background: none;
+      color: var(--sh-ink);
+      font: var(--sh-type-lead);
+      text-align: center;
+
+      p {
+        margin: 0 0 var(--sh-space-3);
+        text-wrap: pretty;
+      }
+      p:last-child:not(:first-child) {
+        margin: 0;
+        color: var(--sh-ink-muted);
+        font: var(--sh-type-body-sm);
+      }
+    }
+  }
+
+  // ---------- Plain: tiles and stories without boxes and lines ----------
+  div.d-wrap[data-wrap="tiles"][data-style="plain"] {
+    gap: var(--sh-space-6) var(--sh-space-10);
+    margin: var(--sh-space-section) 0;
+
+    div.d-wrap[data-wrap="tile"] {
+      flex-basis: 180px;
+      padding: 0;
+      border: 0;
+      background: none;
+      &:hover {
+        transform: none;
+        a {
+          text-decoration: underline;
+        }
+      }
+    }
+  }
+
+  div.d-wrap[data-wrap="stories"][data-style="plain"] li {
+    padding: var(--sh-space-4) 0;
+    border-bottom: 0;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -462,5 +647,29 @@
   .d-editor-preview .d-wrap a {
     transition: none !important;
     transform: none !important;
+  }
+}
+
+// On a narrow screen a row stacks: first the picture, then the text.
+@media (max-width: 600px) {
+  :root {
+    --sh-type-display: 700 32px/40px var(--sh-font);
+    --sh-type-title: 700 26px/34px var(--sh-font);
+    --sh-type-lead: 400 18px/28px var(--sh-font);
+    --sh-space-section: 56px;
+  }
+  .cooked,
+  .d-editor-preview {
+    div.d-wrap[data-wrap="row"],
+    div.d-wrap[data-wrap="row"][data-side="right"] {
+      display: block;
+      > p:has(img),
+      > .lightbox-wrapper {
+        margin: 0 0 var(--sh-space-4);
+      }
+    }
+    div.d-wrap[data-wrap="tiles"][data-style="plain"] div.d-wrap[data-wrap="tile"] {
+      flex-basis: 100%;
+    }
   }
 }

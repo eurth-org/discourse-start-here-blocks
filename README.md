@@ -31,7 +31,7 @@ The full look (colours, tiles, icons) shows in the post after you save. It also 
 | `kicker` | A small label in capitals above a heading. | none |
 | `button` | A link that looks like a button. Give each button its own line. | `style=primary` or `style=secondary`, `icon=` |
 | `tiles` | A group of tiles. Put 2 big tiles first, then 3 small tiles. | `style=plain` for tiles without boxes |
-| `tile` | One tile with an icon, a title link and one line of text. The whole tile is clickable. | `size=major` for a big tile, `icon=` |
+| `tile` | One tile with an icon, a title link and one line of text. The whole tile is clickable. | `size=major` for a big tile, `icon=`, `color=` |
 | `quotes` | Member quotes side by side. Put normal quotes (`>`) inside. | none |
 | `stories` | A list of stories with a small picture. | `style=plain` for a list without lines |
 | `card` | One item with a big icon, for example the podcast. | `style=dark`, `icon=` |
@@ -107,6 +107,23 @@ The forum, Discord, the staff, and where to ask for help.
 - The first line of a tile is the title. Make it a link.
 - Keep the text under the title to one short sentence.
 - 2 big tiles fill one row. 3 small tiles fill one row. On a phone, each tile has its own row.
+- Each tile gets its number (01, 02, 03) by itself, in the order of the post. If you move a tile, the numbers change with it. Tiles in the style `plain` have no number.
+- The icon and the title have a colour. The ten icons of the Start here page have a fixed colour:
+
+| Icon | Colour | Forum category with this colour |
+|---|---|---|
+| `circle-info` | `blue` | Hello, my name is... |
+| `graduation-cap` | `amber` | Academy |
+| `comments` | `vermilion` | Diplomacy |
+| `scale-balanced` | `grey` | Business |
+| `life-ring` | `lime` | Technical Helpdesk |
+| `book-open` | `green` | Factbooks |
+| `map` | `teal` | Map of Eurth |
+| `palette` | `sky` | The Art Gallery |
+| `hand-holding-heart` | `red` | Documentation |
+| `mug-hot` | `orange` | The Pub |
+
+- To choose a different colour, add its name to the tile, for example `[wrap=tile icon=flag color=teal]`. Give tiles that are next to each other different colours.
 
 ### Quotes
 
@@ -168,9 +185,9 @@ Icons in this component now: `circle-info`, `graduation-cap`, `scale-balanced`, 
 
 The look follows [eurth-style](https://github.com/eurth-org/eurth-style) (v1.18.0), the same style as the Eurth tools:
 
-- **Colours:** the tokens from `tokens.json`. Eurth blue `#2698d4` never changes, and labels on it are white, 19px bold. Text and links reach WCAG AAA in the light and the Night colour scheme.
+- **Colours:** the tokens from `tokens.json`. Eurth blue `#2698d4` never changes, and labels on it are white, 19px bold. Other text and links reach WCAG AAA in the light and the Night colour scheme. The tile colours are the category colours, made darker for the light scheme and lighter for Night. They have a contrast of 4.5:1 or more (WCAG AA).
 - **Blocks:** each block copies a class of eurth-style. The button is `eu-btn`, the main button is `eu-btn--primary`, a panel is `eu-card`, a tile is `eu-tile`, the card is `eu-note` and the kicker is `eu-kicker`.
-- **Type:** the device's own fonts, bold headlines, nothing smaller than 14px.
+- **Type:** the device's own fonts, bold headlines, nothing smaller than 14px, except the numbers on the tiles (12 and 13px).
 - **Shape:** flat, with 12px corners.
 
 The forum does not load the eurth-style stylesheet. So the tokens are copied at the top of `common/common.scss`, as `--sh-*` properties. When a token changes in eurth-style, change it there too.

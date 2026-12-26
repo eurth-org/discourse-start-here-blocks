@@ -29,8 +29,24 @@
   --sh-night-line: #798c88;
   --sh-night-hover: #164a57;
 
+  // Tile colours: the forum's category colours (cat-* in tokens.json), as text. The category
+  // colours are for swatches only, so each one is darker in the light theme and lighter at night,
+  // until it has a contrast of 4.5:1 or more on the tile. Neighbours also differ in lightness or
+  // in blue and yellow, so people with red-green colour blindness can tell them apart.
+  --sh-tile-blue: light-dark(#0076ab, #3ba7e4); // Hello, my name is...
+  --sh-tile-amber: light-dark(#a45e01, #f8951f); // Academy
+  --sh-tile-vermilion: light-dark(#8a2001, #ffa38c); // Diplomacy
+  --sh-tile-grey: light-dark(#6d6f6e, #b9bbba); // Business
+  --sh-tile-lime: light-dark(#647701, #9fb93d); // Technical Helpdesk
+  --sh-tile-green: light-dark(#048124, #3ab54a); // Factbooks
+  --sh-tile-teal: light-dark(#076a62, #52d1c5); // Map of Eurth
+  --sh-tile-sky: light-dark(#045676, #a4defe); // The Art Gallery
+  --sh-tile-red: light-dark(#820317, #fe8884); // Documentation, Wiki
+  --sh-tile-orange: light-dark(#cb3c02, #ff6d42); // The Pub
+
   // Type: the device's own fonts
   --sh-font: system-ui, Arial, sans-serif;
+  --sh-font-mono: ui-monospace, Menlo, monospace;
   --sh-type-display: 700 40px/48px var(--sh-font);
   --sh-type-title: 700 32px/40px var(--sh-font);
   --sh-type-lead: 400 19px/30px var(--sh-font);
@@ -49,7 +65,7 @@
   --sh-space-4: 16px;
   --sh-space-6: 24px;
   --sh-space-10: 40px;
-  --sh-space-section: 72px; // the pause between two parts of the page
+  --sh-space-section: 128px; // the pause between two parts of the page
   --sh-radius-md: 12px;
   --sh-size-target: 44px;
 }
@@ -231,6 +247,9 @@
   }
 
   // ---------- Tiles: 2 major tiles, then 3 minor tiles (eu-tile) ----------
+  // Each tile has a number, in the order of the post: 01, 02, 03. The count goes on in a second group.
+  counter-reset: sh-tile;
+
   div.d-wrap[data-wrap="tiles"] {
     display: flex;
     flex-wrap: wrap;
@@ -273,7 +292,19 @@
       align-self: center;
       width: 24px;
       height: 24px;
+      color: var(--sh-tile-color, var(--sh-accent-text));
+    }
+
+    // The number, at the top right. It is only a decoration, so a screen reader skips it.
+    counter-increment: sh-tile;
+    &::before {
+      content: counter(sh-tile, decimal-leading-zero);
+      content: counter(sh-tile, decimal-leading-zero) / "";
+      position: absolute;
+      top: 8px;
+      right: 10px;
       color: var(--sh-accent-text);
+      font: 700 12px/16px var(--sh-font-mono);
     }
 
     // First line: the title. Its link covers the whole tile.
@@ -285,7 +316,7 @@
       color: var(--sh-ink-muted);
     }
     a {
-      color: var(--sh-ink);
+      color: var(--sh-tile-color, var(--sh-ink));
       text-decoration: none;
       &::after {
         content: "";
@@ -319,11 +350,40 @@
       width: 28px;
       height: 28px;
     }
+    &::before {
+      top: 10px;
+      right: 12px;
+      font-size: 13px;
+    }
     > p:first-of-type {
       font: var(--sh-type-subtitle);
     }
     &:hover {
       border-color: var(--sh-ink);
+    }
+  }
+
+  // The colour of the icon and the title. It comes from the icon, or from color=<name> on the tile.
+  $tile-colors: (
+    "circle-info": "blue",
+    "graduation-cap": "amber",
+    "comments": "vermilion",
+    "scale-balanced": "grey",
+    "life-ring": "lime",
+    "book-open": "green",
+    "map": "teal",
+    "palette": "sky",
+    "hand-holding-heart": "red",
+    "mug-hot": "orange"
+  );
+  @each $icon, $color in $tile-colors {
+    div.d-wrap[data-wrap="tile"][data-icon="#{$icon}"]:not([data-color]) {
+      --sh-tile-color: var(--sh-tile-#{$color});
+    }
+  }
+  @each $icon, $color in $tile-colors {
+    div.d-wrap[data-wrap="tile"][data-color="#{$color}"] {
+      --sh-tile-color: var(--sh-tile-#{$color});
     }
   }
 
@@ -618,13 +678,16 @@
   // ---------- Plain: tiles and stories without boxes and lines ----------
   div.d-wrap[data-wrap="tiles"][data-style="plain"] {
     gap: var(--sh-space-6) var(--sh-space-10);
-    margin: var(--sh-space-section) 0;
+    margin: var(--sh-space-10) 0;
 
     div.d-wrap[data-wrap="tile"] {
       flex-basis: 180px;
       padding: 0;
       border: 0;
       background: none;
+      &::before {
+        content: none;
+      }
       &:hover {
         transform: none;
         a {
@@ -656,7 +719,7 @@
     --sh-type-display: 700 32px/40px var(--sh-font);
     --sh-type-title: 700 26px/34px var(--sh-font);
     --sh-type-lead: 400 18px/28px var(--sh-font);
-    --sh-space-section: 56px;
+    --sh-space-section: 96px;
   }
   .cooked,
   .d-editor-preview {
